@@ -1,26 +1,24 @@
 <div align="center">
 
-<img src="images/main-logo.png" alt="Company logo" width="150">
-
-# Company — E-Commerce Website
+# 🛒 Company — E-Commerce Website
 
 **A PHP and MySQL storefront with a product and category administration panel.**
 
-A customer-facing storefront (catalog, search, product details, and a session-based shopping cart) paired with a login-protected admin panel for managing categories and products — backed by a normalized MySQL schema and using mysqli prepared statements.
-
-<p>
-  <img src="https://img.shields.io/badge/PHP-8.0%2B-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.0+">
-  <img src="https://img.shields.io/badge/MySQL-%2F%20MariaDB-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL / MariaDB">
-  <img src="https://img.shields.io/badge/Bootstrap-5-7952B3?style=flat-square&logo=bootstrap&logoColor=white" alt="Bootstrap 5">
-  <img src="https://img.shields.io/badge/CKEditor-4-0287D0?style=flat-square&logo=ckeditor4&logoColor=white" alt="CKEditor 4">
-  <img src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square" alt="MIT License">
-</p>
-
-[Features](#-features) · [Tech Stack](#tech-stack) · [Architecture](#-architecture--request-flow) · [Database](#database-schema) · [Getting Started](#-getting-started) · [Usage](#-usage-guide) · [Security](#-security) · [Roadmap](#-roadmap)
+![PHP 8.0+](https://img.shields.io/badge/PHP-8.0%2B-777BB4?style=flat&logo=php&logoColor=white)
+![MySQL / MariaDB](https://img.shields.io/badge/MySQL-%2F%20MariaDB-4479A1?style=flat&logo=mysql&logoColor=white)
+![Bootstrap 5](https://img.shields.io/badge/Bootstrap-5-7952B3?style=flat&logo=bootstrap&logoColor=white)
+![CKEditor 4](https://img.shields.io/badge/CKEditor-4-0287D0?style=flat&logo=ckeditor4&logoColor=white)
+![MIT License](https://img.shields.io/badge/license-MIT-22c55e?style=flat)
 
 </div>
 
 ---
+
+<img src="images/main-logo.png" alt="Company logo" width="150">
+
+A customer-facing storefront (catalog, search, product details, and a session-based shopping cart) paired with a login-protected admin panel for managing categories and products — backed by a normalized MySQL schema and using mysqli prepared statements.
+
+[Features](#-features) · [Tech Stack](#tech-stack) · [Architecture](#-architecture--request-flow) · [Database](#database-schema) · [Getting Started](#-getting-started) · [Usage](#-usage-guide) · [Security](#-security) · [Roadmap](#-roadmap)
 
 ## 📑 Table of Contents
 
