@@ -4,9 +4,9 @@
 
 # Company — E-Commerce Website
 
-**A complete, security-conscious e-commerce web application built with PHP & MySQL.**
+**A PHP and MySQL storefront with a product and category administration panel.**
 
-A customer-facing storefront (catalog, search, product details, and a session-based shopping cart) paired with a secured admin panel for managing categories and products — backed by a normalized MySQL schema and written entirely with prepared statements.
+A customer-facing storefront (catalog, search, product details, and a session-based shopping cart) paired with a login-protected admin panel for managing categories and products — backed by a normalized MySQL schema and using mysqli prepared statements.
 
 <p>
   <img src="https://img.shields.io/badge/PHP-8.0%2B-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.0+">
@@ -16,7 +16,7 @@ A customer-facing storefront (catalog, search, product details, and a session-ba
   <img src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square" alt="MIT License">
 </p>
 
-[Features](#-features) · [Tech Stack](#%EF%B8%8F-tech-stack) · [Architecture](#-architecture--request-flow) · [Database](#%EF%B8%8F-database-schema) · [Getting Started](#-getting-started) · [Usage](#-usage-guide) · [Security](#-security) · [Roadmap](#-roadmap)
+[Features](#-features) · [Tech Stack](#tech-stack) · [Architecture](#-architecture--request-flow) · [Database](#database-schema) · [Getting Started](#-getting-started) · [Usage](#-usage-guide) · [Security](#-security) · [Roadmap](#-roadmap)
 
 </div>
 
@@ -26,12 +26,12 @@ A customer-facing storefront (catalog, search, product details, and a session-ba
 
 - [Overview](#-overview)
 - [Features](#-features)
-- [Tech Stack](#%EF%B8%8F-tech-stack)
+- [Tech Stack](#tech-stack)
 - [Architecture & Request Flow](#-architecture--request-flow)
 - [Project Structure](#-project-structure)
-- [Database Schema](#%EF%B8%8F-database-schema)
+- [Database Schema](#database-schema)
 - [Getting Started](#-getting-started)
-- [Configuration](#%EF%B8%8F-configuration)
+- [Configuration](#configuration)
 - [Usage Guide](#-usage-guide)
 - [Security](#-security)
 - [Roadmap](#-roadmap)
@@ -39,6 +39,10 @@ A customer-facing storefront (catalog, search, product details, and a session-ba
 - [License](#-license)
 
 ---
+
+## Current scope
+
+The repository implements a catalog, product details, a session cart, login, and catalog administration. Checkout currently clears the cart and displays a success message; it does **not** persist an order or process a payment. Treat it as a learning project until order storage, payment handling, and deployment hardening are added.
 
 ## 📖 Overview
 
@@ -73,15 +77,15 @@ The project deliberately uses **plain PHP with `mysqli` prepared statements** (n
 | **Dashboard** | Landing screen after login (`dashboard.php`). |
 | **Category management** | List, add, edit, and delete categories (`manage-categories.php`, `add-category.php`, `edit-category.php`). |
 | **Product management** | List, add, edit, and delete products with **image upload** and a **CKEditor rich-text** description (`manage-products.php`, `add-product.php`, `edit-product.php`). |
-| **Safe delete** | `delete.php` removes the record **and** the associated image file from disk; category deletes cascade to their products at the database level. |
+| **Delete records** | `delete.php` removes the record **and** the associated image file from disk; category deletes cascade to their products at the database level. |
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Technology | Notes |
 | --- | --- | --- |
-| **Backend** | PHP 8 (`mysqli`) | Procedural style; **prepared statements** everywhere. |
+| **Backend** | PHP 8 (`mysqli`) | Procedural style; Prepared statements for database operations. |
 | **Database** | MySQL / MariaDB | InnoDB, `utf8mb4`, foreign keys with `ON DELETE CASCADE`. |
 | **Frontend** | HTML5, CSS3, Bootstrap 5, jQuery | Responsive layouts and components. |
 | **Rich text** | CKEditor 4 (`4.14.0`) | Used for product descriptions in the admin panel. |
@@ -169,7 +173,7 @@ The project deliberately uses **plain PHP with `mysqli` prepared statements** (n
 
 ---
 
-## 🗄️ Database Schema
+## Database Schema
 
 Database name: **`company_shop`** (InnoDB · `utf8mb4`). Created and seeded by `company_shop.sql`.
 
@@ -240,7 +244,7 @@ mysql -u root -p < company_shop.sql
 
 **3. Configure the database connection** *(optional)*
 
-The defaults in `db.php` work out of the box for a standard XAMPP setup (host `localhost`, user `root`, empty password). To override them **without editing code**, set environment variables — see [Configuration](#%EF%B8%8F-configuration).
+The defaults in `db.php` work out of the box for a standard XAMPP setup (host `localhost`, user `root`, empty password). To override them **without editing code**, set environment variables — see [Configuration](#configuration).
 
 **4. Start the stack and open the app**
 
@@ -263,7 +267,7 @@ Start Apache + MySQL, then visit:
 
 ---
 
-## ⚙️ Configuration
+## Configuration
 
 `db.php` reads its credentials from environment variables and falls back to sensible local defaults, so you never have to commit secrets:
 
